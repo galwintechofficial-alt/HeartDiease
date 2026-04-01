@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prediction Result</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+  </head>
+
+  <body>
+    <div class="hero-gradient py-5 min-vh-100">
+      <div class="container py-5">
+
+        <div class="card shadow-lg mx-auto text-center"
+             style="max-width:700px; border-radius:14px; padding:2rem;">
+
+          <h3 class="mb-3">Risk Prediction</h3>
+
+          <!-- Risk Label -->
+          <h1 class="risk-label mb-2">{{ label }}</h1>
+
+          <!-- Probability as INTEGER PERCENTAGE -->
+          <p class="lead">
+            Predicted disease probability:
+            <strong>{{ prob }}%</strong>
+          </p>
+
+          <!-- Risk Badge -->
+          {% if tag == 'normal' %}
+            <span class="badge bg-success fs-6 px-3 py-2">Low Risk</span>
+          {% elif tag == 'warning' %}
+            <span class="badge bg-warning text-dark fs-6 px-3 py-2">Moderate Risk</span>
+          {% else %}
+            <span class="badge bg-danger fs-6 px-3 py-2">High Risk</span>
+          {% endif %}
+
+          <!-- Feature Importance Image -->
+          <div class="mt-4">
+            <h6 class="mb-2">Heart Disease Feature Importance</h6>
+            <img src="/static/images/feature_importance.png"
+                 alt="Feature Importance"
+                 class="img-fluid rounded border">
+          </div>
+
+          <!-- Download PDF -->
+          <form action="/download_report" method="post" class="mt-4">
+            <input type="hidden" name="age" value="{{ vals[0] }}">
+            <input type="hidden" name="gender" value="{{ vals[1] }}">
+            <input type="hidden" name="trestbps" value="{{ vals[2] }}">
+            <input type="hidden" name="chol" value="{{ vals[3] }}">
+            <input type="hidden" name="oldpeak" value="{{ vals[4] }}">
+            <input type="hidden" name="thal" value="{{ vals[5] }}">
+
+            <button class="btn btn-outline-primary px-4">
+              Download PDF Report
+            </button>
+          </form>
+
+          <!-- Try Again -->
+          <a href="/" class="btn btn-secondary mt-4 px-4">
+            Try Again
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
